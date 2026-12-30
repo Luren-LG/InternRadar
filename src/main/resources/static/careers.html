@@ -23,7 +23,7 @@ article button[aria-pressed=true]{color:#e3940b}footer{width:100%;border-top:1px
 </style>
 <main id="directory" v-cloak>
 <header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#5146d9" stroke-width="2.6"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="9"/><path d="M18 18L30 6"/></svg><strong>InternRadar</strong><a href="/">我的岗位 →</a></header>
-<h1>招聘官网</h1><p>收录 {{directory.length}} 家企业 · 点击星标收藏到当前浏览器</p>
+<h1>招聘官网</h1><p>收录 {{directory.length}} 个入口（含下属单位） · 点击星标收藏到当前浏览器</p>
 <section><input type="search" v-model.trim="query" placeholder="搜索企业、简称或域名，如 国网、B站"><select aria-label="行业" v-model="industry"><option value="">全部行业</option><option v-for="i in industries">{{i}}</option></select>
 <button :class="{active:only}" :aria-pressed="only" @click="only=!only">★ 只看收藏　{{favorites.length}}</button></section>
 <nav><button v-for="g in groups" :class="{active:g===group}" @click="group=g">{{g}}</button><small>{{results.length}} 家符合条件</small></nav>
@@ -31,7 +31,8 @@ article button[aria-pressed=true]{color:#e3940b}footer{width:100%;border-top:1px
 <div class="grid"><article v-for="d in results" :key="d.host" :data-sector="d.industry">
 <i>{{d.name.replace(/^中国/,'')[0]}}</i><div><b>{{d.name}}</b><small>{{d.type}} · {{d.industry}}</small></div>
 <button :aria-label="(favorites.includes(d.host)?'取消收藏':'收藏')+d.name" :aria-pressed="favorites.includes(d.host)" @click="toggle(d.host)">{{favorites.includes(d.host)?'★':'☆'}}</button>
+<small v-if="d.notice" style="width:100%;color:#945500">{{d.notice}}</small>
 <footer>{{d.host}}<a :href="'https://'+d.path" target="_blank" rel="noopener noreferrer">进入官网 ↗</a></footer>
 </article></div>
 <section v-if="!results.length">{{only&&!favorites.length?'暂未收藏企业':'没有匹配的企业'}}<button @click="reset">查看全部企业</button></section>
-</main><script src="vue.js"></script><script src="careers.js"></script></html>
+</main><script src="vue.js"></script><script src="careers.js?v=0.2.1"></script></html>
