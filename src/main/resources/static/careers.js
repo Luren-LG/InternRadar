@@ -1,168 +1,105 @@
-const directory = [
-  ["中国移动", "央企", "通信", "job.10086.cn/personal/campus/index.html", "移动 CMCC"],
-  ["中国电信", "央企", "通信", "job.chinatelecom.com.cn", "电信 Telecom", "访问受限 · 403"],
-  ["中国铁塔", "央企", "通信", "zhaopin.chinatowercom.cn", ""],
-  ["中国移动研究院", "央企", "通信", "cmri.zhiye.com", ""],
-  ["中国移动国际", "央企", "通信", "www.cmi.chinamobile.com/en/careers", ""],
-  ["国家电网", "央企", "能源", "zhaopin.sgcc.com.cn", "国网 SGCC", "访问受限 · 412"],
-  ["南方电网", "央企", "能源", "zhaopin.csg.cn", "南网 CSG"],
-  ["中国石化", "央企", "能源", "job.sinopec.com", "中石化 Sinopec"],
-  ["国家能源集团", "央企", "能源", "zhaopin.chnenergy.com.cn", "国能", "登录页"],
-  ["中国海油", "央企", "能源", "cnooc.zhaopin.com", ""],
-  ["中国华能", "央企", "能源", "zhaopin.chng.com.cn", ""],
-  ["中国广核", "央企", "能源", "job.cgnpc.com.cn", ""],
-  ["中核集团", "央企", "能源", "cnnc.zhiye.com", ""],
-  ["华东勘测设计研究院", "央企", "能源", "hdec.zhiye.com/campus", ""],
-  ["中国国家铁路集团", "央企", "交通", "rczp.china-railway.com.cn", "国铁 铁路局"],
-  ["中国东航", "央企", "交通", "job.ceair.com", "", "首页待复核"],
-  ["南方航空", "央企", "交通", "job.csair.com", ""],
-  ["中国外运", "央企", "交通", "sinotrans.zhiye.com", ""],
-  ["保利发展控股", "央企", "工程建设", "polycn.zhiye.com", ""],
-  ["中国交建", "央企", "工程建设", "zhaopin.ccccltd.cn", ""],
-  ["中海地产", "央企", "工程建设", "www.coli688.com/careers/", ""],
-  ["中国铁建国际集团", "央企", "工程建设", "crcci.zhiye.com/jobs", ""],
-  ["中国船舶集团", "央企", "航空航天", "cssc.zhiye.com", ""],
-  ["中国航空研究院", "央企", "航空航天", "zghkyjy.zhiye.com/Campus", ""],
-  ["中国航空制造技术研究院", "央企", "航空航天", "avicmti.zhiye.com", ""],
-  ["中国电科二十一所", "央企", "科技制造", "motor.zhiye.com/campus", ""],
-  ["中国电科三十六所", "央企", "科技制造", "cetc36.zhiye.com/campus", ""],
-  ["中国机械总院", "央企", "科技制造", "camzhaopin.zhiye.com", ""],
-  ["启明星辰", "央企", "科技制造", "venustech.zhiye.com", ""],
-  ["华润集团", "央企", "综合集团", "careers.crc.com.cn", ""],
-  ["中国人寿", "央企", "金融", "www.chinalife.com.cn/chinalife/zhaopin/", ""],
-  ["中国人保", "央企", "金融", "picc.zhiye.com", ""],
-  ["中国太平", "央企", "金融", "cntp.zhiye.com", ""],
-  ["广州地铁", "地方国企", "交通", "gzmetro.zhiye.com", "广铁 地铁"],
-  ["广西北部湾投资集团", "地方国企", "交通", "bgigc.zhiye.com/Campus", ""],
-  ["浦发银行", "地方国企", "金融", "job.spdb.com.cn", "浦发 SPDB"],
-  ["北京银行", "地方国企", "金融", "bankofbeijing.zhiye.com", ""],
-  ["上海农商银行", "地方国企", "金融", "shrcb.zhiye.com", ""],
-  ["国信证券", "地方国企", "金融", "guosen.zhiye.com", ""],
-  ["深圳燃气", "地方国企", "能源", "szgas.zhiye.com", ""],
-  ["潍柴集团", "地方国企", "汽车", "weichai.zhiye.com", ""],
-  ["厦门建发集团", "地方国企", "综合集团", "chinacdc.zhiye.com/allzw", ""],
-  ["中国工商银行", "国有大行", "金融", "job.icbc.com.cn", "工行 ICBC"],
-  ["中国建设银行", "国有大行", "金融", "job.ccb.com", "建行 CCB", "动态页面"],
-  ["交通银行", "国有大行", "金融", "job.bankcomm.com", "交行"],
-  ["中国农业银行", "国有大行", "金融", "career.abchina.com", "", "动态页面"],
-  ["腾讯", "互联网", "综合互联网", "careers.tencent.com", "腾讯 Tencent 微信 QQ 游戏"],
-  ["阿里巴巴", "互联网", "综合互联网", "talent.alibaba.com", "阿里 淘宝 天猫 Alibaba", "动态页面"],
-  ["百度", "互联网", "综合互联网", "talent.baidu.com", "Baidu 搜索"],
-  ["字节跳动", "互联网", "内容社区", "jobs.bytedance.com/campus", "字节 抖音 Bytedance"],
-  ["哔哩哔哩", "互联网", "内容社区", "jobs.bilibili.com", "B站 bilibili"],
-  ["快手", "互联网", "内容社区", "zhaopin.kuaishou.cn", "kuaishou"],
-  ["小红书", "互联网", "内容社区", "job.xiaohongshu.com", "小红书 rednote"],
-  ["爱奇艺", "互联网", "内容社区", "zhaopin.iqiyi.com", ""],
-  ["阅文集团", "互联网", "内容社区", "join.yuewen.com", ""],
-  ["腾讯音乐", "互联网", "内容社区", "join.tencentmusic.com", ""],
-  ["京东", "互联网", "电商", "campus.jd.com", "JD"],
-  ["拼多多", "互联网", "电商", "careers.pinduoduo.com", ""],
-  ["得物", "互联网", "电商", "campus.dewu.com", ""],
-  ["美团", "互联网", "本地生活", "zhaopin.meituan.com", "Meituan 点评"],
-  ["贝壳", "互联网", "本地生活", "ke.zhiye.com", ""],
-  ["饿了么", "互联网", "本地生活", "jobs.ele.me", ""],
-  ["携程集团", "互联网", "出行物流", "careers.trip.com", ""],
-  ["去哪儿", "互联网", "出行物流", "campus.qunar.com", ""],
-  ["货拉拉", "互联网", "出行物流", "huolala.zhiye.com", ""],
-  ["哈啰", "互联网", "出行物流", "hellobike.zhiye.com", ""],
-  ["滴滴", "互联网", "出行物流", "talent.didiglobal.com", "", "首页待复核"],
-  ["米哈游", "互联网", "游戏", "jobs.mihoyo.com", ""],
-  ["叠纸游戏", "互联网", "游戏", "career.papegames.com", ""],
-  ["鹰角网络", "互联网", "游戏", "www.hypergryph.com/join", ""],
-  ["三七互娱", "互联网", "游戏", "zhaopin.37.com", ""],
-  ["吉比特", "互联网", "游戏", "campus.g-bits.com", ""],
-  ["新东方", "互联网", "教育", "zhaopin.xdf.cn", ""],
-  ["好未来", "互联网", "教育", "job.100tal.com", ""],
-  ["蚂蚁集团", "互联网", "金融", "talent.antgroup.com", "", "动态页面"],
-  ["同花顺", "互联网", "金融", "job.10jqka.com.cn", ""],
-  ["月之暗面", "互联网", "人工智能", "moonshot.jobs.feishu.cn", ""],
-  ["MiniMax", "互联网", "人工智能", "www.minimaxi.com/careers", ""],
-  ["金山办公", "互联网", "软件服务", "campus.wps.cn", ""],
-  ["网易", "互联网", "综合互联网", "campus.163.com", ""],
-  ["中兴通讯", "科技制造", "通信", "job.zte.com.cn", ""],
-  ["华为", "科技制造", "通信", "career.huawei.com", ""],
-  ["新华三集团", "科技制造", "通信", "h3c.zhiye.com", ""],
-  ["大疆", "科技制造", "消费电子", "we.dji.com", ""],
-  ["OPPO", "科技制造", "消费电子", "careers.oppo.com", ""],
-  ["vivo", "科技制造", "消费电子", "hr.vivo.com", ""],
-  ["联想", "科技制造", "消费电子", "talent.lenovo.com.cn", ""],
-  ["美的", "科技制造", "消费电子", "careers.midea.com", ""],
-  ["京东方", "科技制造", "消费电子", "boe.zhiye.com", ""],
-  ["科大讯飞", "科技制造", "人工智能", "campus.iflytek.com", ""],
-  ["大华股份", "科技制造", "科技制造", "dahua.zhiye.com", ""],
-  ["汇川技术", "科技制造", "科技制造", "inovance.zhiye.com", ""],
-  ["迈瑞医疗", "科技制造", "科技制造", "mindray.zhiye.com", ""],
-  ["中科曙光", "科技制造", "科技制造", "sugon.zhiye.com", ""],
-  ["长安汽车", "科技制造", "汽车", "changan.zhiye.com", ""],
-  ["比亚迪", "科技制造", "汽车", "job.byd.com", ""],
-  ["小鹏汽车", "科技制造", "汽车", "www.xiaopeng.com/join.html", ""],
-  ["蔚来汽车", "科技制造", "汽车", "nio.jobs.feishu.cn", ""],
-  ["零跑汽车", "科技制造", "汽车", "leapmotor.zhiye.com", ""],
-  ["中信银行", "其他企业", "金融", "job.citicbank.com", ""],
-  ["招商银行", "其他企业", "金融", "career.cmbchina.com", ""],
-  ["兴业银行", "其他企业", "金融", "job.cib.com.cn", ""],
-  ["华夏银行", "其他企业", "金融", "hxb.hotjob.cn", ""],
-  ["浙商银行", "其他企业", "金融", "zp.czbank.com.cn", ""],
-  ["宁波银行", "其他企业", "金融", "zhaopin.nbcb.com.cn", ""],
-  ["南京银行", "其他企业", "金融", "job.njcb.com.cn", ""],
-  ["杭州银行", "其他企业", "金融", "myjob.hzbank.com.cn", ""],
-  ["平安集团", "其他企业", "金融", "campus.pingan.com", ""],
-  ["中金公司", "其他企业", "金融", "cicc.zhiye.com", ""],
-  ["银联商务", "其他企业", "金融", "chinaums.zhiye.com", ""],
-  ["民生银行", "其他企业", "金融", "career.cmbc.com.cn", ""],
-  ["中信建投证券", "其他企业", "金融", "csc108.zhiye.com", ""],
-  ["招商基金", "其他企业", "金融", "cmfchina.zhiye.com", ""],
-  ["华夏基金", "其他企业", "金融", "chinaamc.zhiye.com", ""],
-  ["新华保险", "其他企业", "金融", "nci.zhiye.com/xyzp/", ""],
-  ["顺丰", "其他企业", "出行物流", "campus.sf-express.com", ""],
-  ["微软", "跨国企业", "软件服务", "careers.microsoft.com", ""],
-  ["亚马逊", "跨国企业", "软件服务", "www.amazon.jobs/zh/", ""],
-  ["谷歌", "跨国企业", "软件服务", "www.google.com/about/careers/applications/", ""],
-  ["IBM", "跨国企业", "软件服务", "www.ibm.com/cn-zh/careers", ""],
-  ["SAP", "跨国企业", "软件服务", "jobs.sap.com", ""],
-  ["思科", "跨国企业", "软件服务", "jobs.cisco.com", ""],
-  ["苹果", "跨国企业", "科技制造", "jobs.apple.com/zh-cn/", ""],
-  ["英伟达", "跨国企业", "科技制造", "www.nvidia.com/zh-cn/about-nvidia/careers/", ""],
-  ["高通", "跨国企业", "科技制造", "careers.qualcomm.com", ""],
-  ["博世", "跨国企业", "科技制造", "www.bosch.com.cn/careers/", ""],
-  ["西门子", "跨国企业", "科技制造", "jobs.siemens.com", ""],
-  ["飞利浦", "跨国企业", "科技制造", "www.careers.philips.com", ""],
-  ["特斯拉", "跨国企业", "汽车", "www.tesla.cn/careers", ""],
-  ["汇丰银行", "跨国企业", "金融", "www.hsbc.com/careers", ""],
-  ["德勤", "跨国企业", "专业服务", "www.deloitte.com/cn/zh/careers.html", ""],
-  ["普华永道", "跨国企业", "专业服务", "www.pwccn.com/zh/careers.html", ""],
-  ["毕马威", "跨国企业", "专业服务", "kpmg.com/cn/zh/home/careers.html", ""],
-  ["安永", "跨国企业", "专业服务", "www.ey.com/zh_cn/careers", ""]
-].map(([name,type,industry,path,aliases,notice])=>({name,type,industry,path,aliases,notice,host:path.split("/")[0]}))
+const storageKey = 'internradar.navigation.v2'
+const channels = ['实习专区','校园招聘','招聘主页','海外学生项目']
+const empty = () => ({name:'',url:'',industry:'',type:'自定义',channel:channels[0]})
 
-const key='internradar.careers.v1'
 Vue.createApp({
-  data:()=>({directory, favorites:[], group:'全部', industry:'', query:'', only:false, error:''}),
-  mounted(){
+  data:()=>({
+    companies:[], custom:[], stars:[], history:[], channels,
+    tab:'全部企业', channel:'', type:'', industry:'', query:'',
+    draft:empty(), editing:'', error:'', warning:'', loading:true
+  }),
+  async mounted(){
     try {
-      const saved=JSON.parse(localStorage.getItem(key)||'[]')
-      this.favorites=directory.filter(d=>saved.includes(d.host)).map(d=>d.host)
-    } catch {this.error='无法读取浏览器收藏'}
+      const response=await fetch('companies.json')
+      if(!response.ok) throw Error()
+      this.companies=await response.json()
+    } catch {
+      this.warning='企业目录加载失败，请刷新重试'
+      this.loading=false
+      return
+    }
+    try {
+      const saved=JSON.parse(localStorage.getItem(storageKey))
+      if(saved){
+        this.custom=saved.custom.filter(d=>/^https?:\/\//i.test(d.url))
+        this.stars=saved.stars
+        this.history=saved.history
+      } else {
+        const old=JSON.parse(localStorage.getItem('internradar.careers.v1')||'[]')
+        this.stars=this.companies.filter(d=>old.includes(this.host(d))||old.includes(d.previous)).map(d=>d.name)
+      }
+    } catch {this.warning='本地数据读取失败，请检查浏览器存储设置'}
+    this.loading=false
   },
   computed:{
-    groups(){return ['全部',...new Set(directory.map(d=>d.type))]},
-    industries(){return [...new Set(directory.map(d=>d.industry))]},
+    all(){return [...this.custom,...this.companies]},
+    types(){return [...new Set(this.all.map(d=>d.type))]},
+    industries(){return [...new Set(this.all.map(d=>d.industry))]},
+    tabs(){return {'全部企业':this.all.length,'已收藏':this.stars.length,'最近访问':this.history.length,'自定义':this.custom.length}},
+    scope(){
+      if(this.tab==='最近访问') return this.history.map(h=>this.all.find(d=>d.name===h.name)).filter(Boolean)
+      if(this.tab==='已收藏') return this.all.filter(d=>this.stars.includes(d.name))
+      if(this.tab==='自定义') return this.custom
+      return this.all
+    },
     results(){
-      return directory.filter(d=>(this.group==='全部'||d.type===this.group)
-        && (!this.industry||d.industry===this.industry)
-        && (!this.only||this.favorites.includes(d.host))
-        && [d.name,d.host,d.aliases].join(' ').toLowerCase().includes(this.query.toLowerCase()))
+      const rows=this.scope.filter(d=>(!this.channel||d.channel===this.channel)
+        &&(!this.type||d.type===this.type)&&(!this.industry||d.industry===this.industry)
+        &&[d.name,d.aliases,this.host(d),d.industry].join(' ').toLowerCase().includes(this.query.toLowerCase()))
+      return this.tab==='最近访问'?rows:rows.sort((a,b)=>channels.indexOf(a.channel)-channels.indexOf(b.channel))
     }
   },
   methods:{
-    toggle(host){
-      const next=this.favorites.includes(host)?this.favorites.filter(x=>x!==host):[...this.favorites,host]
+    host(d){return new URL(d.url).hostname},
+    persist(){
       try {
-        localStorage.setItem(key,JSON.stringify(next))
-        this.favorites=next
-        this.error=''
-      } catch {this.error='收藏保存失败，请允许本地存储'}
+        localStorage.setItem(storageKey,JSON.stringify({custom:this.custom,stars:this.stars,history:this.history}))
+      } catch {this.warning='本地保存失败，本次更改仅在当前页面有效'}
     },
-    reset(){this.only=false;this.group='全部';this.industry=this.query=''}
+    switchTab(t){this.tab=t;this.query=this.channel=this.industry=this.type=''},
+    visit(d){
+      this.history=[{name:d.name,time:Date.now()},...this.history.filter(h=>h.name!==d.name)].slice(0,30)
+      this.persist()
+    },
+    visited(d){return new Date(this.history.find(h=>h.name===d.name).time).toLocaleString('zh-CN')},
+    clearHistory(){if(confirm('清空最近访问记录？')){this.history=[];this.persist()}},
+    toggle(d){
+      this.stars=this.stars.includes(d.name)?this.stars.filter(s=>s!==d.name):[...this.stars,d.name]
+      this.persist()
+    },
+    edit(d){
+      this.editing=d?.name||''
+      this.draft=d?{...d}:empty()
+      this.error=''
+      this.$refs.dialog.showModal()
+    },
+    save(){
+      const d={...this.draft}
+      try {
+        const u=new URL(d.url)
+        if(!['https:','http:'].includes(u.protocol)||u.username||u.password) throw Error()
+        d.url=u.href
+      } catch {this.error='请填写 http 或 https 开头的完整链接';return}
+      if(!d.name){this.error='请填写企业名称';return}
+      if(this.all.some(x=>x.name!==this.editing&&(x.name.toLowerCase()===d.name.toLowerCase()||new URL(x.url).href===d.url))){
+        this.error='该企业或链接已存在';return
+      }
+      d.industry=d.industry||'其他'
+      this.custom=[d,...this.custom.filter(x=>x.name!==this.editing)]
+      this.stars=this.stars.map(n=>n===this.editing?d.name:n)
+      this.history.forEach(h=>{if(h.name===this.editing)h.name=d.name})
+      this.persist()
+      this.switchTab('自定义')
+      this.$refs.dialog.close()
+    },
+    remove(){
+      if(!confirm('删除此自定义企业及对应星标和访问记录？'))return
+      this.custom=this.custom.filter(x=>x.name!==this.editing)
+      this.stars=this.stars.filter(n=>n!==this.editing)
+      this.history=this.history.filter(h=>h.name!==this.editing)
+      this.persist()
+      this.switchTab('自定义')
+      this.$refs.dialog.close()
+    }
   }
 }).mount('#directory')
