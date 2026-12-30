@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InternRadar · 实习雷达</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#19233d;font:15px system-ui,"Microsoft Yahei",sans-serif}
+main,header{width:min(1100px,92%);margin:auto}header,.row,article,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid #dde2ed}strong{font-size:21px;letter-spacing:-.7px}
+small,p{color:#67748c}button,select,input,textarea,a{font:inherit;border:1px solid #dfe3ed;border-radius:10px;padding:10px 14px;background:white;color:inherit;min-width:0}
+button,a,select{cursor:pointer}button:hover,a:hover{border-color:#594adb}a{text-decoration:none}
+.primary,.active{background:#5146d9;color:white;border-color:#5146d9}.right{margin-left:auto}
+h1{font-size:30px;margin:0}section{margin:36px 0 22px}nav{gap:7px;margin:22px 0}
+nav button{font-size:14px;padding:8px 13px}article,.empty{background:white;border:1px solid #e4e7ef;border-radius:16px;padding:21px;margin:12px 0}
+article b{font-size:17px}article p{margin:6px 0 0}.logo{background:#eae8ff;color:#5146d9;font-weight:bold;font-size:21px;padding:12px 16px;border-radius:14px}
+article:nth-of-type(even) .logo{background:#dcf5ef;color:#087569}
+.empty{text-align:center;padding:64px 12px}dialog{border:none;border-radius:18px;width:min(520px,96%);color:inherit;padding:26px}dialog::backdrop{background:#111b3966}
+label{display:grid;gap:5px;margin-bottom:12px}textarea{height:115px}body [v-cloak]{display:none}
+.error{color:#b02b46}.grow{flex:1}.tag{color:#5146d9;background:#eae8ff;padding:7px 12px;border-radius:8px}
+@media(max-width:660px){article .right{margin-left:0}article .grow{flex-basis:65%}header small{display:none}nav{gap:4px}nav button{padding:7px}}
+</style>
+<div id="app" v-cloak>
+<header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#5146d9" stroke-width="2.6"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="9"/><path d="M18 18L30 6"/><circle cx="18" cy="18" r="2" fill="#5146d9"/></svg><strong>InternRadar</strong><small>实习雷达</small><a class="right" href="/careers.html">招聘官网 ↗</a><button @click="demo=!demo;reset()">{{demo?'返回我的岗位':'查看示例'}}</button></header>
+<main>
+<section class="row"><h1>{{demo?'示例岗位':'我的岗位'}}</h1><span class="tag">{{items.length}} 个</span><button class="primary right" @click="edit({stage:stages[0]})">＋ 添加岗位</button></section>
+<p v-if="demo">虚构数据，仅供体验筛选。新增岗位会保存到个人岗位库。</p>
+<div class="row"><input class="grow" type="search" v-model.trim="q" placeholder="搜索岗位、企业、技能或备注"><select v-model="city"><option value="">全部城市</option><option v-for="c in cities">{{c}}</option></select><select v-model="sort"><option>最近添加</option><option>截止日优先</option></select></div>
+<nav><button v-for="s in ['全部',...stages]" :class="{active:stage===s}" @click="stage=s">{{s}}　{{base.filter(x=>s==='全部'||x.stage===s).length}}</button></nav>
+<p class="error" v-if="error">{{error}}</p>
+<article v-for="j in visible" :key="j.id"><div class="logo">{{j.company[0]}}</div><div class="grow"><b>{{j.title}}</b><p>{{j.company}} · {{j.city||'地点待定'}} {{j.deadline?' · '+j.deadline+' 截止':''}}</p></div>
+<span class="tag">{{j.stage}}</span><a v-if="j.link" :href="j.link" target="_blank" rel="noopener noreferrer">原链接 ↗</a><button v-if="!demo" @click="edit(j)">查看 / 编辑</button></article>
+<div v-if="!visible.length&&!error" class="empty"><b>{{items.length?'没有符合条件的岗位':'收藏你的第一个实习岗位'}}</b><p>{{items.length?'试试其他关键词或城市':'把企业官网或招聘平台的岗位链接、要求和截止日期放在一起。'}}</p><button @click="items.length?reset():edit({stage:stages[0]})">{{items.length?'清空筛选':'＋ 添加岗位'}}</button></div>
+</main>
+<dialog ref="modal"><form @submit.prevent="save"><h2>{{draft.id?'岗位详情':'添加岗位'}}</h2>
+<label>公司<input required maxlength="120" v-model.trim="draft.company"></label>
+<label>岗位名称<input required maxlength="150" v-model.trim="draft.title"></label>
+<div class="row"><label class="grow">城市<input maxlength="100" v-model.trim="draft.city"></label><label>投递进度<select v-model="draft.stage"><option v-for="s in stages">{{s}}</option></select></label></div>
+<label>岗位链接<input type="url" maxlength="2048" placeholder="https://" v-model.trim="draft.link"></label>
+<label>截止日期<input type="date" v-model="draft.deadline"></label>
+<label>岗位要求与备注<textarea v-model="draft.notes" placeholder="粘贴 JD，记录每周出勤、实习时长和面试安排"></textarea></label>
+<p class="error">{{message}}</p><div class="row"><button type="button" v-if="draft.id" class="error" @click="remove">删除</button><button type="button" class="right" @click="$refs.modal.close()">取消</button><button class="primary" :disabled="busy">保存</button></div>
+</form></dialog></div>
+<script src="vue.js"></script><script src="app.js"></script></html>
+

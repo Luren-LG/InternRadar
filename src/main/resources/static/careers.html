@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>招聘官网 · InternRadar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#19233d;font:15px system-ui,"Microsoft Yahei",sans-serif}
+[v-cloak]{display:none}main{width:min(1100px,92%);margin:auto;padding-bottom:60px}
+header,nav,section,article,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #dde2ed}strong{font-size:21px;letter-spacing:-.7px}
+a{text-decoration:none;color:#5146d9}header a,article button,footer a{margin-left:auto}
+h1{font-size:30px;margin:32px 0 6px}p,small,footer{color:#68748e}p{margin:0 0 24px}
+button,select,input{font:inherit;border:1px solid #dfe3ed;border-radius:10px;padding:10px 14px;background:white;color:inherit;min-width:0}
+button,select{cursor:pointer}button:hover,article:hover{border-color:#938bec}a:hover{text-decoration:underline}
+input{flex:1;min-width:200px}nav{margin:20px 0;gap:8px}nav button{font-size:14px;padding:8px 14px}
+.active{background:#5146d9;color:white;border-color:#5146d9}nav small{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr));gap:16px}
+article{background:white;border:1px solid #e4e7ef;border-radius:16px;padding:20px;max-width:540px}
+i{font: bold 19px system-ui;background:#eae8ff;color:#5146d9;border-radius:13px;padding:12px}
+article[data-sector="金融"] i,article[data-sector="交通"] i{background:#fff1da;color:#995300}
+article[data-sector="能源"] i,article[data-sector="通信"] i{background:#dcf5ef;color:#087569}
+b{display:block;font-size:17px;margin-bottom:5px}article button{border:0;font-size:26px;padding:3px;color:#8390a7}
+article button[aria-pressed=true]{color:#e3940b}footer{width:100%;border-top:1px solid #eef0f6;padding-top:14px;font-size:13px}
+@media(max-width:550px){input{flex-basis:100%}nav small{width:100%}article{padding:14px;gap:8px}}
+</style>
+<main id="directory" v-cloak>
+<header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#5146d9" stroke-width="2.6"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="9"/><path d="M18 18L30 6"/></svg><strong>InternRadar</strong><a href="/">我的岗位 →</a></header>
+<h1>招聘官网</h1><p>收录 {{directory.length}} 家企业 · 点击星标收藏到当前浏览器</p>
+<section><input type="search" v-model.trim="query" placeholder="搜索企业、简称或域名，如 国网、B站"><select aria-label="行业" v-model="industry"><option value="">全部行业</option><option v-for="i in industries">{{i}}</option></select>
+<button :class="{active:only}" :aria-pressed="only" @click="only=!only">★ 只看收藏　{{favorites.length}}</button></section>
+<nav><button v-for="g in groups" :class="{active:g===group}" @click="group=g">{{g}}</button><small>{{results.length}} 家符合条件</small></nav>
+<p v-if="error" role="alert">{{error}}</p>
+<div class="grid"><article v-for="d in results" :key="d.host" :data-sector="d.industry">
+<i>{{d.name.replace(/^中国/,'')[0]}}</i><div><b>{{d.name}}</b><small>{{d.type}} · {{d.industry}}</small></div>
+<button :aria-label="(favorites.includes(d.host)?'取消收藏':'收藏')+d.name" :aria-pressed="favorites.includes(d.host)" @click="toggle(d.host)">{{favorites.includes(d.host)?'★':'☆'}}</button>
+<footer>{{d.host}}<a :href="'https://'+d.path" target="_blank" rel="noopener noreferrer">进入官网 ↗</a></footer>
+</article></div>
+<section v-if="!results.length">{{only&&!favorites.length?'暂未收藏企业':'没有匹配的企业'}}<button @click="reset">查看全部企业</button></section>
+</main><script src="vue.js"></script><script src="careers.js"></script></html>
