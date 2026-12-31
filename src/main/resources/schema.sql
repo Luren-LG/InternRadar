@@ -4,3 +4,4 @@ create table if not exists jobs(
  city varchar(100), link varchar(2048) unique, notes clob,
  stage varchar(20) not null, deadline date
 );
+alter table jobs add column if not exists analysis clob;

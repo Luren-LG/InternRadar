@@ -16,6 +16,11 @@ article:nth-of-type(even) .logo{background:#dcf5ef;color:#087569}
 label{display:grid;gap:5px;margin-bottom:12px}textarea{height:115px}body [v-cloak]{display:none}
 .error{color:#b02b46}.grow{flex:1}.tag{color:#5146d9;background:#eae8ff;padding:7px 12px;border-radius:8px}
 @media(max-width:660px){article .right{margin-left:0}article .grow{flex-basis:65%}header small{display:none}nav{gap:4px}nav button{padding:7px}}
+.ai{background:#f1f7f6;border-radius:14px;padding:15px;margin:12px 0}
+.ai p{font-size:13px;margin:9px 0}.ai button{background:#007665;color:white}
+button:disabled{opacity:.55;cursor:default}.ai textarea{resize:vertical}
+dialog{width:min(630px,96%);max-height:90vh}summary{cursor:pointer;color:#007665;font-weight:600}
+.results textarea{height:65px}.results{display:grid;gap:8px;margin-top:16px}
 </style>
 <div id="app" v-cloak>
 <header><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#5146d9" stroke-width="2.6"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="9"/><path d="M18 18L30 6"/><circle cx="18" cy="18" r="2" fill="#5146d9"/></svg><strong>InternRadar</strong><small>实习雷达</small><a class="right" href="/careers.html">招聘官网 ↗</a><button @click="demo=!demo;reset()">{{demo?'返回我的岗位':'查看示例'}}</button></header>
@@ -26,17 +31,34 @@ label{display:grid;gap:5px;margin-bottom:12px}textarea{height:115px}body [v-cloa
 <nav><button v-for="s in ['全部',...stages]" :class="{active:stage===s}" @click="stage=s">{{s}}　{{base.filter(x=>s==='全部'||x.stage===s).length}}</button></nav>
 <p class="error" v-if="error">{{error}}</p>
 <article v-for="j in visible" :key="j.id"><div class="logo">{{j.company[0]}}</div><div class="grow"><b>{{j.title}}</b><p>{{j.company}} · {{j.city||'地点待定'}} {{j.deadline?' · '+j.deadline+' 截止':''}}</p></div>
+<span v-if="report(j)" class="tag">{{report(j).category}} · 27届本科{{report(j).eligibility}}</span>
 <span class="tag">{{j.stage}}</span><a v-if="j.link" :href="j.link" target="_blank" rel="noopener noreferrer">原链接 ↗</a><button v-if="!demo" @click="edit(j)">查看 / 编辑</button></article>
 <div v-if="!visible.length&&!error" class="empty"><b>{{items.length?'没有符合条件的岗位':'收藏你的第一个实习岗位'}}</b><p>{{items.length?'试试其他关键词或城市':'把企业官网或招聘平台的岗位链接、要求和截止日期放在一起。'}}</p><button @click="items.length?reset():edit({stage:stages[0]})">{{items.length?'清空筛选':'＋ 添加岗位'}}</button></div>
 </main>
 <dialog ref="modal"><form @submit.prevent="save"><h2>{{draft.id?'岗位详情':'添加岗位'}}</h2>
+<details class="ai" open>
+<summary>AI 岗位解析</summary>
+<p>仅在点击解析后，将下方正文和个人技能发送至所选服务。请先移除私人备注和联系方式。</p>
+<label>岗位正文 · {{jd.length}} / 16000<textarea :disabled="parsing" maxlength="16000" v-model="jd" placeholder="粘贴完整招聘信息"></textarea></label>
+<label>个人技能（选填，用于差距分析）<input :disabled="parsing" maxlength="1500" v-model="skills" placeholder="如 Java、MySQL、C++ 算法"></label>
+<div class="row"><select aria-label="模型服务" v-model="provider" :disabled="parsing"><option>DeepSeek</option><option>阿里云百炼</option></select>
+<button type="button" @click="analyze" :disabled="!providers[provider]||parsing||!jd.trim()||jd.length>16000">{{parsing?'解析中…':'解析岗位'}}</button></div>
+<p v-if="!providers[provider]">未配置此服务。请按 README 设置 {{provider==='DeepSeek'?'DEEPSEEK_API_KEY':'DASHSCOPE_API_KEY'}} 后重启服务。</p>
+<p class="error" role="alert">{{aiError}}</p>
+<div v-if="result" class="results">
+<b>解析结果 · 核对后保存</b>
+<p>{{result.company}} · {{result.title}} · {{result.city}}</p>
+<label v-for="(label,key) in labels" :key="key">{{label}}<textarea v-model="result[key]"></textarea></label>
+<button type="button" @click="result=null">移除分析结果</button>
+</div>
+</details>
 <label>公司<input required maxlength="120" v-model.trim="draft.company"></label>
 <label>岗位名称<input required maxlength="150" v-model.trim="draft.title"></label>
 <div class="row"><label class="grow">城市<input maxlength="100" v-model.trim="draft.city"></label><label>投递进度<select v-model="draft.stage"><option v-for="s in stages">{{s}}</option></select></label></div>
 <label>岗位链接<input type="url" maxlength="2048" placeholder="https://" v-model.trim="draft.link"></label>
 <label>截止日期<input type="date" v-model="draft.deadline"></label>
 <label>岗位要求与备注<textarea v-model="draft.notes" placeholder="粘贴 JD，记录每周出勤、实习时长和面试安排"></textarea></label>
-<p class="error">{{message}}</p><div class="row"><button type="button" v-if="draft.id" class="error" @click="remove">删除</button><button type="button" class="right" @click="$refs.modal.close()">取消</button><button class="primary" :disabled="busy">保存</button></div>
+<p class="error">{{message}}</p><div class="row"><button type="button" v-if="draft.id" class="error" @click="remove">删除</button><button type="button" class="right" @click="$refs.modal.close()">取消</button><button class="primary" :disabled="busy||parsing">保存</button></div>
 </form></dialog></div>
 <script src="vue.js"></script><script src="app.js"></script></html>
 

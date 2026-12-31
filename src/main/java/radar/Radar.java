@@ -25,14 +25,14 @@ public class Radar {
     }
 
     record Job(Long id, String company, String title, String city, String link,
-               String notes, String stage, LocalDate deadline) {}
+               String notes, String stage, LocalDate deadline, String analysis) {}
 
     @GetMapping
     List<Job> list() {
         return db.query("select * from jobs order by id desc", (r, i) ->
             new Job(r.getLong("id"), r.getString("company"), r.getString("title"),
                 r.getString("city"), r.getString("link"), r.getString("notes"),
-                r.getString("stage"), r.getObject("deadline", LocalDate.class)));
+                r.getString("stage"), r.getObject("deadline", LocalDate.class), r.getString("analysis")));
     }
 
     @PostMapping
@@ -44,11 +44,11 @@ public class Radar {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         if (job.id == null) {
-            db.update("insert into jobs(company,title,city,link,notes,stage,deadline) values(?,?,?,?,?,?,?)",
-                job.company.strip(), job.title.strip(), job.city, url, job.notes, job.stage, job.deadline);
+            db.update("insert into jobs(company,title,city,link,notes,stage,deadline,analysis) values(?,?,?,?,?,?,?,?)",
+                job.company.strip(), job.title.strip(), job.city, url, job.notes, job.stage, job.deadline, job.analysis);
         } else {
-            int changed = db.update("update jobs set company=?,title=?,city=?,link=?,notes=?,stage=?,deadline=? where id=?",
-                job.company.strip(), job.title.strip(), job.city, url, job.notes, job.stage, job.deadline, job.id);
+            int changed = db.update("update jobs set company=?,title=?,city=?,link=?,notes=?,stage=?,deadline=?,analysis=? where id=?",
+                job.company.strip(), job.title.strip(), job.city, url, job.notes, job.stage, job.deadline, job.analysis, job.id);
             if (changed == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }

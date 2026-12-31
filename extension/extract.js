@@ -63,5 +63,6 @@ function extractJob() {
     text('.job-requirements,.job-requirement,.position-requirement,[itemprop="qualifications"]') ||
     requirements(plain(job.description).split('\n').map(clean)) || clean(window.getSelection()?.toString())
   const multiple = postings.length>1 || document.querySelectorAll('.job-card,.position-card,[itemtype$="/JobPosting"]').length>1
-  return {company,title,city,notes,link:location.href,multiple,structured:postings.length===1}
+  const jd = (clean(window.getSelection()?.toString()) || clean(body.innerText) || plain(job.description)).slice(0,16000)
+  return {company,title,city,notes,jd,link:location.href,multiple,structured:postings.length===1}
 }

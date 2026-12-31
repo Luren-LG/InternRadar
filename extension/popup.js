@@ -43,6 +43,19 @@ async function start(){
   }
   const [{result}]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:extractJob})
   if(!result || result.link!==tab.url) throw Error()
+  const review=document.querySelector('#review')
+  review.onclick=async()=>{
+    review.disabled=true
+    try {
+      const response=await fetch(base+'/api/captures',{
+        method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',
+        body:JSON.stringify({link:result.link,jd:result.jd,company:result.company,title:result.title,city:result.city})
+      })
+      if(!response.ok) throw Error()
+      await chrome.tabs.create({url:base+'/#capture='+await response.json()})
+    } catch {notify('请检查本机 V0.4 服务是否已启动。',true)}
+    finally {review.disabled=false}
+  }
   if(!result.company){
     try {
       const rows=await fetch(base+'/companies.json',{signal:AbortSignal.timeout(2500)}).then(r=>r.json())
@@ -65,5 +78,6 @@ async function start(){
   } else {
     notify('请核对提取结果，补充缺失信息后保存。',true)
   }
+  review.disabled=false
 }
 start().catch(()=>notify('当前页面无法读取，请打开普通招聘详情网页并刷新重试。',true))
